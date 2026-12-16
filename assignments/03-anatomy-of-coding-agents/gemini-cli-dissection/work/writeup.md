@@ -142,7 +142,9 @@ For `replace`, both families require a precise match by default. The legacy desc
 
 [OBSERVED] The first response read the task and called `update_topic`. The named topics moved through research, implementation and completion (lines 7, 11, 28 and 52). There was also visible plain-text narration, but zero observed `write_todos` or `enter_plan_mode` calls. The system prompt advises updating topics when the subgoal changes and after a strategic detour.
 
-[OBSERVED] The agent's intermediate run came after it had already combined the initial pricing fix with shipping. It then adjusted three shipping-sensitive expectations before rerunning tests (lines 34–46). [INFERRED] Combining those phases saved a separate edit but left no intermediate passing test run demonstrating the bug fixes in isolation.
+[OBSERVED] The stated research phase was to run the existing tests and inspect the code. Gemini followed it with pytest, file reads, and a search for callers of `final_total` (timeline lines 11–25). Its implementation update then named both the bug fixes and the shipping rule (line 28). Gemini edited the cart and pricing code in separate calls (lines 31 and 34), but combined the discount-order fix and shipping in the same pricing edit. The first post-edit test run therefore checked both changes together and surfaced three pre-shipping expectations (line 37). Gemini updated those expectations, added shipping tests, and reran pytest successfully (lines 40–46). It then attempted a Git inspection before reporting completion (lines 49–54).
+
+[INFERRED] The broad research–implementation–verification sequence matched the plan. The departure was in the implementation order from TASK.md: there was no passing checkpoint that isolated the original bug fixes before adding shipping. That makes the separate code diff and the final targeted tests important evidence for the two requirements.
 
 ### Error recovery
 
